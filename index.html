@@ -539,11 +539,83 @@
     };
 
     function buildDummyCategoryImages(categoryKey, count) {
-      return Array.from({ length: count }, (_, idx) => ({
-        url: DUMMY_BROADCAST_IMAGE,
-        label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
-      }));
-    }
+  const daftarFoto = {
+    broadcast: [
+      'broadcast/broadcast-01.png',
+      'broadcast/broadcast-02.jpg',
+      'images/broadcast-03.jpg',
+      'images/broadcast-04.jpg',
+      'images/broadcast-05.jpg',
+      'images/broadcast-06.jpg',
+      'images/broadcast-07.jpg',
+      'images/broadcast-08.jpg',
+      'images/broadcast-09.jpg',
+      'images/broadcast-10.jpg',
+      'images/broadcast-11.jpg',
+      'images/broadcast-12.jpg',
+      'images/broadcast-13.jpg',
+      'images/broadcast-14.jpg',
+      'images/broadcast-15.jpg'
+    ],
+    stage: [
+      'images/stage-01.jpg',
+      'images/stage-02.jpg',
+      'images/stage-03.jpg',
+      'images/stage-04.jpg',
+      'images/stage-05.jpg',
+      'images/stage-06.jpg',
+      'images/stage-07.jpg',
+      'images/stage-08.jpg',
+      'images/stage-09.jpg',
+      'images/stage-10.jpg',
+      'images/stage-11.jpg',
+      'images/stage-12.jpg',
+      'images/stage-13.jpg',
+      'images/stage-14.jpg',
+      'images/stage-15.jpg'
+    ],
+    social: [
+      'images/social-01.jpg',
+      'images/social-02.jpg',
+      'images/social-03.jpg',
+      'images/social-04.jpg',
+      'images/social-05.jpg',
+      'images/social-06.jpg',
+      'images/social-07.jpg',
+      'images/social-08.jpg',
+      'images/social-09.jpg',
+      'images/social-10.jpg',
+      'images/social-11.jpg',
+      'images/social-12.jpg',
+      'images/social-13.jpg',
+      'images/social-14.jpg',
+      'images/social-15.jpg'
+    ],
+    branding: [
+      'images/branding-01.jpg',
+      'images/branding-02.jpg',
+      'images/branding-03.jpg',
+      'images/branding-04.jpg',
+      'images/branding-05.jpg',
+      'images/branding-06.jpg',
+      'images/branding-07.jpg',
+      'images/branding-08.jpg',
+      'images/branding-09.jpg',
+      'images/branding-10.jpg',
+      'images/branding-11.jpg',
+      'images/branding-12.jpg',
+      'images/branding-13.jpg',
+      'images/branding-14.jpg',
+      'images/branding-15.jpg'
+    ]
+  };
+
+  const list = daftarFoto[categoryKey] || [];
+  return Array.from({ length: count }, (_, idx) => ({
+    url: list[idx] || DUMMY_BROADCAST_IMAGE,
+    label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
+  }));
+}
 
     const portfolioItems = Object.values(CATEGORY_META).map((meta) => {
       const images = buildDummyCategoryImages(meta.category, meta.count);
