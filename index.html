@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Indra Gunawan — Esports Broadcast Graphics & Visual Branding Portfolio</title>
+  <title>Indra Gunawan — 2D Graphic Designer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,76 +18,71 @@
             display: ['Space Grotesk', 'Inter', 'sans-serif'],
           },
           colors: {
-            obsidian: '#090A0F',
-            panel: '#11131C',
-            panelElev: '#171A26',
-            cyber: '#7C5CFF',
-            volt: '#22F5C8',
-            ember: '#FF4D6D',
+            obsidian: '#07090E',
+            panel: '#0E121B',
+            panelElev: '#161C2A',
+            cyber: '#06B6D4',
+            volt: '#EF4444',
+            ember: '#FACC15',
           },
           boxShadow: {
-            glow: '0 0 0 1px rgba(124, 92, 255, 0.25), 0 20px 50px -12px rgba(0, 0, 0, 0.7)',
-            voltGlow: '0 0 24px rgba(34, 245, 200, 0.25)',
+            glow: '0 0 0 1px rgba(250, 204, 21, 0.24), 0 26px 64px -14px rgba(0, 0, 0, 0.85)',
+            voltGlow: '0 0 28px rgba(239, 68, 68, 0.38)',
           }
         }
       }
     };
   </script>
   <style>
-    /* Subtle tactical HUD grid background */
     .hud-grid {
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 44px 44px;
+        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(250, 204, 21, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    /* Animated telemetry scanline for broadcast preview */
-    @keyframes scanline {
-      0% { transform: translateY(-100%); }
-      100% { transform: translateY(400%); }
-    }
-    .scanline::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      height: 24%;
-      background: linear-gradient(to bottom, transparent, rgba(34, 245, 200, 0.08), transparent);
-      animation: scanline 6s linear infinite;
-      pointer-events: none;
+    .esports-cut {
+      clip-path: polygon(
+        0 0,
+        calc(100% - 18px) 0,
+        100% 18px,
+        100% 100%,
+        18px 100%,
+        0 calc(100% - 18px)
+      );
     }
 
-    /* Custom subtle scrollbar */
+    @keyframes fxGlitchIn {
+      0% { opacity: 0; clip-path: inset(0 0 85% 0); transform: translateX(-10px); }
+      45% { opacity: 0.9; clip-path: inset(15% 0 30% 0); transform: translateX(8px); }
+      100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); }
+    }
+    .fx-glitch { animation: fxGlitchIn 0.4s steps(5, end) both; }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #090A0F; }
-    ::-webkit-scrollbar-thumb { background: #24293D; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3A4261; }
+    ::-webkit-scrollbar-track { background: #0B0D12; }
+    ::-webkit-scrollbar-thumb { background: #262E42; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3B4763; }
   </style>
 </head>
 <body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-cyber/40 selection:text-white overflow-x-hidden">
-  <!-- Top HUD Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/80 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyber via-indigo-500 to-volt p-[1px]">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-volt via-ember to-cyber p-[1px]">
           <div class="w-full h-full rounded-[7px] bg-obsidian flex items-center justify-center font-display font-bold text-sm tracking-tight text-white">
             IG
           </div>
         </div>
-        <div class="leading-tight">
-          <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white group-hover:text-volt transition-colors">
-            INDRA GUNAWAN
-          </div>
-          <div class="text-[11px] text-slate-400 hidden sm:block">
-            Esports Broadcast &amp; 2D Visual Specialist
-          </div>
+        <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white group-hover:text-volt transition-colors">
+          INDRA GUNAWAN
         </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
-        <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
-        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-        <a href="#expertise" class="hover:text-white transition-colors">Expertise</a>
+        <a href="#showcase" class="hover:text-white transition-colors">Works</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills &amp; AI</a>
+        <a href="#expertise" class="hover:text-white transition-colors">Capabilities</a>
         <a href="#experience" class="hover:text-white transition-colors">Experience</a>
         <a href="#contact" class="hover:text-white transition-colors">Contact</a>
       </nav>
@@ -97,13 +92,13 @@
           href="https://behance.net/indragnwan"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold border border-white/15 bg-panel hover:bg-panelElev text-slate-200 transition-all"
+          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 transition-colors"
         >
           Behance
         </a>
         <a
           href="#contact"
-          class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-volt text-slate-950 hover:bg-emerald-300 transition-all shadow-voltGlow"
+          class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-volt text-white hover:bg-rose-500 transition-colors shadow-voltGlow"
         >
           Book / Inquire
         </a>
@@ -112,62 +107,73 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section: Esports Statistics & Broadcast HUD Aesthetic -->
-    <section class="relative hud-grid border-b border-white/10 overflow-hidden">
-      <!-- Ambient radial glows -->
-      <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[54rem] h-[28rem] rounded-full bg-cyber/20 blur-[130px]"></div>
-      <div class="pointer-events-none absolute top-40 right-0 w-[26rem] h-[26rem] rounded-full bg-volt/10 blur-[120px]"></div>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-white/10 hud-grid">
+      <div class="pointer-events-none absolute -top-28 left-1/4 w-96 h-96 rounded-full bg-volt/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 right-1/5 w-96 h-96 rounded-full bg-cyber/15 blur-3xl"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Left Column: Identity & Value Proposition -->
-          <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-panel border border-white/10 text-xs text-slate-300">
-              <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>
-              <span>INDRA GUNAWAN • WEST JAKARTA, ID</span>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-panel border border-ember/35 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-ember max-w-full">
+              <span class="w-2 h-2 shrink-0 rounded-full bg-volt animate-ping"></span>
+              <span class="truncate">Open for Opportunities • West Jakarta</span>
             </div>
 
-            <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-[1.04]">
-              Graphic Designer for <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt via-cyan-300 to-cyber">Esports Broadcasts</span> &amp; Visuals.
+            <h1 class="font-display text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight uppercase text-white leading-[1.02] lg:leading-[0.98]">
+              2D Graphic <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt via-ember to-cyber">Designer</span> for Broadcast &amp; Esports.
             </h1>
 
-            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-              I&rsquo;m <strong class="text-white font-semibold">Indra Gunawan</strong>, a Graphic Designer with 5+ years of experience at <strong class="text-white font-semibold">Mineski Indonesia</strong>—crafting Tier-1 MLBB (M-Series, MSC, MPL ID), PUBGM, and Free Fire broadcast overlays, LED stage graphics, key visuals, and social campaigns.
+            <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+              <strong class="text-white font-semibold">Indra Gunawan</strong> — 5+ years at <strong class="text-white font-semibold">Mineski Indonesia</strong> producing broadcast HUD overlays, LED stage visuals, key visuals, and 30+ monthly assets for MLBB (M-Series, MSC, MPL ID), PUBGM, and Free Fire.
             </p>
-          <!-- Right Column: Photo Placement Card (LIVE HUD removed) -->
-          <div class="lg:col-span-6">
-            <div class="relative rounded-2xl bg-panel border border-white/15 shadow-glow overflow-hidden">
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-0.5">
+              <a
+                href="#showcase"
+                class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-volt text-white hover:bg-rose-500 transition-all shadow-voltGlow"
+              >
+                View Selected Works
+              </a>
+              <a
+                href="#experience"
+                class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-panel border border-white/15 text-slate-100 hover:bg-panelElev transition-all"
+              >
+                Resume Highlights
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1 max-w-xl mx-auto lg:mx-0">
+              <div class="esports-cut bg-panel border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3 text-left">
+                <div class="font-display text-lg sm:text-2xl font-bold text-ember">5+ YRS</div>
+                <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">2D &amp; Branding</div>
+              </div>
+              <div class="esports-cut bg-panel border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3 text-left">
+                <div class="font-display text-lg sm:text-2xl font-bold text-volt">TIER-1</div>
+                <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">Broadcast Ready</div>
+              </div>
+              <div class="esports-cut bg-panel border border-white/10 px-3 sm:px-4 py-2.5 sm:py-3 text-left">
+                <div class="font-display text-lg sm:text-2xl font-bold text-cyber">30+/MO</div>
+                <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">Asset Output</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 w-full">
+            <div class="relative esports-cut bg-panel border border-ember/30 shadow-glow overflow-hidden">
               <div class="px-4 sm:px-5 py-3 bg-panelElev border-b border-white/10 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="px-2 py-0.5 rounded bg-volt/15 border border-volt/40 text-volt text-[11px] font-bold tracking-wider">
-                    PROFILE
-                  </span>
-                  <span class="text-xs font-semibold text-white">INDRA GUNAWAN</span>
-                </div>
-                <span class="text-[11px] text-slate-400">Graphic Designer</span>
+                <span class="text-xs font-bold tracking-wide uppercase text-white">INDRA GUNAWAN</span>
               </div>
 
-              <div class="p-4 sm:p-6 space-y-4">
-                <div class="relative aspect-[4/3] w-full rounded-xl bg-obsidian border border-white/10 overflow-hidden">
-                  <!-- Replace src with your actual photo URL or local file -->
+              <div class="p-3.5 sm:p-6">
+                <div class="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/3] w-full max-h-[520px] rounded-xl bg-obsidian border border-white/10 overflow-hidden">
                   <img
                     id="profilePhoto"
                     src="https://placehold.co/960x720/11131C/22F5C8?text=Indra+Gunawan+Photo+Slot"
-                    alt="Indra Gunawan — Graphic Designer"
-                    class="w-full h-full object-cover"
+                    alt="Indra Gunawan"
+                    class="w-full h-full object-cover object-top"
                     onerror="this.src='https://placehold.co/960x720/11131C/22F5C8?text=Indra+Gunawan+Photo+Slot'"
                   />
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div class="font-display text-lg font-bold text-white">Indra Gunawan</div>
-                    <div class="text-xs text-slate-400">2D Graphic Designer • Broadcast Overlays &amp; Social Media</div>
-                  </div>
-                  <label class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white cursor-pointer transition-colors">
-                    <span>Preview Local Photo</span>
-                    <input type="file" id="photoUploadInput" accept="image/*" class="hidden" />
-                  </label>
                 </div>
               </div>
             </div>
@@ -176,82 +182,90 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Skills -->
     <section id="skills" class="py-16 sm:py-20 border-b border-white/10 bg-obsidian">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-widest text-volt mb-2">Skill Stack</div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Design &amp; AI Workflow Skills
-            </h2>
-          </div>
-          <p class="text-sm text-slate-400 max-w-md">
-            Combining classic broadcast production craft with AI-assisted ideation, copy, and visual exploration.
-          </p>
+        <div class="mb-10">
+          <div class="text-xs font-semibold uppercase tracking-widest text-volt mb-2">Tools &amp; AI</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Production Craft &amp; AI Workflow
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-volt/50 transition-colors">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-volt/15 text-volt text-xs font-bold">PS</span>
-              <span class="text-[11px] text-slate-400">Core Craft</span>
+            <div class="flex items-center gap-2.5 mb-3">
+              <svg class="w-6 h-6 shrink-0 rounded-md" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5" fill="#001E36" stroke="#31A8FF" stroke-opacity="0.6" />
+                <text x="12" y="16" text-anchor="middle" fill="#31A8FF" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800">Ps</text>
+              </svg>
+              <h3 class="font-display text-lg font-bold text-white">Photoshop</h3>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Photoshop</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-              Broadcast HUD overlays, key visuals, compositing, color grading, thumbnails, and export-ready assets.
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Broadcast HUD overlays, key visuals, compositing, sponsor lockups, and thumbnails.
             </p>
           </div>
 
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-cyber/50 transition-colors">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-cyber/20 text-indigo-300 text-xs font-bold">AI</span>
-              <span class="text-[11px] text-slate-400">Vector &amp; Print</span>
+            <div class="flex items-center gap-2.5 mb-3">
+              <svg class="w-6 h-6 shrink-0 rounded-md" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5" fill="#330000" stroke="#FF9A00" stroke-opacity="0.65" />
+                <text x="12" y="16" text-anchor="middle" fill="#FF9A00" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800">Ai</text>
+              </svg>
+              <h3 class="font-display text-lg font-bold text-white">Adobe Illustrator</h3>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Adobe Illustrator</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-              Scalable esports logos, HUD vector frames, brand guidelines, stage schematics, and CMYK print layouts.
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Brand marks, HUD vector frames, guidelines, LED schematics, and CMYK print files.
             </p>
           </div>
 
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-volt/50 transition-colors">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-volt/15 text-volt text-xs font-bold">AI TOOL</span>
-              <span class="text-[11px] text-slate-400">Visual &amp; Research</span>
+            <div class="flex items-center gap-2.5 mb-3">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4285F4" />
+                    <stop offset="50%" stop-color="#9B72CB" />
+                    <stop offset="100%" stop-color="#D96570" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 2.5C12.8 7.8 16.2 11.2 21.5 12C16.2 12.8 12.8 16.2 12 21.5C11.2 16.2 7.8 12.8 2.5 12C7.8 11.2 11.2 7.8 12 2.5Z" fill="url(#geminiGrad)" />
+              </svg>
+              <h3 class="font-display text-lg font-bold text-white">Gemini</h3>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Gemini</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-              Multimodal moodboarding, tournament theme exploration, asset variations, and fast creative synthesis.
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Moodboarding, tournament theme exploration, and early concept variations.
             </p>
           </div>
 
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-cyber/50 transition-colors">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-cyber/20 text-indigo-300 text-xs font-bold">AI TOOL</span>
-              <span class="text-[11px] text-slate-400">Copy &amp; Systems</span>
+            <div class="flex items-center gap-2.5 mb-3">
+              <svg class="w-6 h-6 shrink-0 text-[#10A37F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 6.5v11M6.5 12h11M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke-linecap="round" />
+              </svg>
+              <h3 class="font-display text-lg font-bold text-white">Chat GPT</h3>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Chat GPT</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-              Campaign angles, social captions, sponsor deck structuring, naming systems, and brief breakdowns.
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Campaign angles, headlines, deck structure, and brief clarification.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Portfolio Showcase Section with Category Filtering & Case Study Modal -->
+    <!-- Selected Works -->
     <section id="showcase" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <div class="text-xs font-semibold uppercase tracking-widest text-volt mb-2">Selected Works</div>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Broadcast Overlays, Stage LEDs &amp; Campaigns
+            Broadcast, Stage LED &amp; Campaigns
           </h2>
         </div>
 
-        <!-- Filter Pills -->
-        <div class="flex flex-wrap gap-2" id="filterBar" role="group" aria-label="Portfolio Categories">
-          <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-volt text-slate-950 transition-all">All Works</button>
+        <div class="flex flex-wrap items-center gap-2" id="filterBar" role="group" aria-label="Portfolio Categories">
+          <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-volt text-white transition-all">All Works</button>
           <button data-filter="broadcast" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-panel border border-white/10 text-slate-300 hover:bg-panelElev transition-all">Broadcast HUD</button>
           <button data-filter="stage" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-panel border border-white/10 text-slate-300 hover:bg-panelElev transition-all">LED &amp; Stage</button>
           <button data-filter="social" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-panel border border-white/10 text-slate-300 hover:bg-panelElev transition-all">Social &amp; KV</button>
@@ -259,122 +273,76 @@
         </div>
       </div>
 
-      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Cards rendered via JS -->
-      </div>
+      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- Core Expertise & Pipeline Section -->
+    <!-- Core Expertise -->
     <section id="expertise" class="py-16 sm:py-20 bg-panel/50 border-y border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-12">
           <div class="text-xs font-semibold uppercase tracking-widest text-cyber mb-2">Core Expertise</div>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            End-to-End 2D Visual Pipeline
+            2D Visual Pipeline
           </h2>
-          <p class="text-slate-400 mt-3 text-sm sm:text-base">
-            Engineered for live observers, broadcasters, global game publishers, and physical venue vendors.
-          </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- 1 -->
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-volt/40 transition-colors">
-            <div class="text-xs font-mono text-volt mb-2">01 / BROADCAST</div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Broadcast Graphics</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              HUD overlays, lower thirds, transitions, player stat cards, and live stream sponsor integrations.
-            </p>
+            <p class="text-sm text-slate-400 leading-relaxed">HUD overlays, lower thirds, transitions, stat cards, and sponsor integrations.</p>
           </div>
-          <!-- 2 -->
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-cyber/50 transition-colors">
-            <div class="text-xs font-mono text-cyber mb-2">02 / ARENA</div>
             <h3 class="font-display text-lg font-bold text-white mb-2">LED &amp; Stage Graphics</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Ultra-high-resolution main stage LEDs, player booths, and ribbon displays for offline tournaments.
-            </p>
+            <p class="text-sm text-slate-400 leading-relaxed">Main stage LEDs, player booths, and ribbon displays for offline events.</p>
           </div>
-          <!-- 3 -->
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-volt/40 transition-colors">
-            <div class="text-xs font-mono text-volt mb-2">03 / SOCIAL</div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Social Media &amp; Digital Ads</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Matchday posters, promotional flyers, YouTube thumbnails, channel banners, and performance ads.
-            </p>
+            <p class="text-sm text-slate-400 leading-relaxed">Matchday posters, flyers, YouTube thumbnails, banners, and campaign ads.</p>
           </div>
-          <!-- 4 -->
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-cyber/50 transition-colors">
-            <div class="text-xs font-mono text-cyber mb-2">04 / CAMPAIGN</div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Key Visuals (KV)</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Hero artwork for Tier-1 tournament campaigns, product launches, and seasonal promos.
-            </p>
+            <p class="text-sm text-slate-400 leading-relaxed">Hero artwork for tournament campaigns, launches, and seasonal promos.</p>
           </div>
-          <!-- 5 -->
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-volt/40 transition-colors">
-            <div class="text-xs font-mono text-volt mb-2">05 / IDENTITY</div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Brand Identity</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Logo systems, brand guidelines, typography hierarchies, and cross-channel visual consistency.
-            </p>
+            <p class="text-sm text-slate-400 leading-relaxed">Logo systems, brand guidelines, typography, and cross-channel consistency.</p>
           </div>
-          <!-- 6 -->
           <div class="rounded-2xl bg-panel border border-white/10 p-6 hover:border-cyber/50 transition-colors">
-            <div class="text-xs font-mono text-cyber mb-2">06 / PRINT</div>
             <h3 class="font-display text-lg font-bold text-white mb-2">Large-Format Print &amp; Merch</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Event booths, activations, billboards, standees, and official merchandise with CMYK/bleed prep.
-            </p>
-          </div>
-        </div>
-
-        <!-- Tools & Competencies Bar -->
-        <div class="mt-8 rounded-2xl bg-obsidian/80 border border-white/10 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs uppercase tracking-wider text-slate-400 mr-2">Tools:</span>
-            <span class="px-3 py-1 rounded-md bg-panel text-xs font-medium text-white border border-white/10">Adobe Photoshop</span>
-            <span class="px-3 py-1 rounded-md bg-panel text-xs font-medium text-white border border-white/10">Adobe Illustrator</span>
-            <span class="px-3 py-1 rounded-md bg-panel text-xs font-medium text-slate-200 border border-white/10">After Effects (Basic Motion)</span>
-            <span class="px-3 py-1 rounded-md bg-panel text-xs font-medium text-slate-200 border border-white/10">Premiere Pro (Basic)</span>
-          </div>
-          <div class="text-xs text-slate-400">
-            CMYK • Bleed • Margin • Scale • Typography • Color Theory
+            <p class="text-sm text-slate-400 leading-relaxed">Booths, activations, billboards, standees, and merch with CMYK/bleed prep.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience & Highlights Section -->
+    <!-- Experience -->
     <section id="experience" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-7 space-y-6">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-widest text-volt mb-2">Career Track</div>
-            <h2 class="font-display text-3xl font-bold text-white">Experience &amp; Education</h2>
-          </div>
+          <h2 class="font-display text-3xl font-bold text-white">Experience &amp; Education</h2>
 
           <div class="rounded-2xl bg-panel border border-white/10 p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="font-display text-xl font-bold text-white">Mineski Indonesia</h3>
-                <p class="text-sm text-volt font-medium">2D Graphic Designer • West Jakarta, DKI Jakarta</p>
+                <p class="text-sm text-volt font-medium">2D Graphic Designer • West Jakarta</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                 Sept 2022 – Present
               </span>
             </div>
-            <ul class="space-y-2.5 text-sm text-slate-300 list-disc pl-5">
-              <li>Designed complete broadcast graphics packages (Overlays, Lower Thirds, Player Stats) for Tier-1 MLBB and PUBGM tournaments.</li>
-              <li>Delivered high-resolution main stage LED displays, player booths, giant banners, and on-ground activations.</li>
-              <li>Partnered with Observers, Broadcasters, and Print Vendors to guarantee stream clarity and physical print accuracy.</li>
-              <li>Produced 30+ creative assets monthly (social posters, flyers, digital ads, YouTube thumbnails, channel banners) and brand guidelines.</li>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+              <li>Broadcast graphics packages for Tier-1 MLBB and PUBGM tournaments.</li>
+              <li>Main stage LED displays, booth wraps, banners, and brand activations.</li>
+              <li>Collaboration with Observers, Broadcasters, and Print Vendors.</li>
+              <li>30+ monthly creative deliverables plus brand identity guidelines.</li>
             </ul>
           </div>
 
           <div class="rounded-2xl bg-panel border border-white/10 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 class="font-display text-lg font-bold text-white">Brawijaya University</h3>
-              <p class="text-sm text-slate-400">Bachelor of Information System • Focus: UI/UX Design • Malang</p>
+              <p class="text-sm text-slate-400">Bachelor of Information System • Malang</p>
             </div>
             <div class="text-left sm:text-right">
               <span class="text-xs font-semibold text-cyber">2014 – 2019</span>
@@ -384,61 +352,48 @@
         </div>
 
         <div class="lg:col-span-5 space-y-6">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-widest text-cyber mb-2">Highlighted Scope</div>
-            <h2 class="font-display text-3xl font-bold text-white">Tournament Tiers</h2>
-          </div>
+          <h2 class="font-display text-3xl font-bold text-white">Tournament Tiers</h2>
 
           <div class="space-y-4">
             <div class="rounded-2xl bg-panel border border-white/10 p-5">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="font-display font-bold text-white">Tier-1 MLBB Tournaments</span>
+                <span class="font-display font-bold text-white">Tier-1 MLBB</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-volt/15 text-volt font-semibold">M-Series • MSC • MPL ID</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                End-to-end 2D visual pipeline covering live broadcast graphics, massive LED stage visuals, social campaigns, and official merch.
-              </p>
+              <p class="text-xs sm:text-sm text-slate-400">Broadcast graphics, stage LEDs, social campaigns, and merch.</p>
             </div>
 
             <div class="rounded-2xl bg-panel border border-white/10 p-5">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="font-display font-bold text-white">Battle Royale Events</span>
+                <span class="font-display font-bold text-white">Battle Royale</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-cyber/20 text-indigo-300 font-semibold">PUBGM • Free Fire</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Publisher-grade HUD overlays, physical event booths, and digital marketing assets built for high-tempo broadcasts.
-              </p>
+              <p class="text-xs sm:text-sm text-slate-400">HUD overlays, event booths, and digital marketing assets.</p>
             </div>
 
             <div class="rounded-2xl bg-panel border border-white/10 p-5">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="font-display font-bold text-white">Brand &amp; Product Launches</span>
+                <span class="font-display font-bold text-white">Brand &amp; Launches</span>
                 <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-200 font-semibold">KV • Ads • Print</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Main Key Visuals, digital ad suites, billboards, and print collateral for gaming and non-gaming campaigns.
-              </p>
+              <p class="text-xs sm:text-sm text-slate-400">Key visuals, digital ad suites, billboards, and print collateral.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Brief Inquiry Section -->
+    <!-- Contact -->
     <section id="contact" class="py-16 sm:py-20 border-t border-white/10 bg-panel/40">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-panel border border-white/15 p-6 sm:p-10 shadow-glow">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 space-y-4">
-              <div class="text-xs font-semibold uppercase tracking-widest text-volt">Direct Booking</div>
-              <h2 class="font-display text-3xl font-bold text-white">Let&rsquo;s Build Your Next Broadcast Package</h2>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Available for tournament broadcast graphics, stage LED sets, social media retainers, and key visual campaigns.
-              </p>
-              <div class="space-y-2.5 text-sm pt-2">
+              <h2 class="font-display text-3xl font-bold text-white">Contact</h2>
+              <div class="space-y-2 text-sm">
                 <div class="text-slate-300"><span class="text-slate-500">Email:</span> indragnwan1996@gmail.com</div>
-                <div class="text-slate-300"><span class="text-slate-500">Phone/WA:</span> +62 815-5227-4060</div>
-                <div class="flex flex-wrap gap-3 pt-2">
+                <div class="text-slate-300"><span class="text-slate-500">WA:</span> +62 815-5227-4060</div>
+                <div class="flex gap-4 pt-2">
                   <a href="https://linkedin.com/in/indragnwan001" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-volt hover:underline">LinkedIn</a>
                   <a href="https://behance.net/indragnwan" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cyber hover:underline">Behance</a>
                 </div>
@@ -447,29 +402,20 @@
 
             <form id="inquiryForm" class="lg:col-span-7 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs text-slate-400 mb-1.5" for="clientName">Your Name / Org</label>
-                  <input id="clientName" type="text" required placeholder="e.g. Tournament Producer" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-volt" />
-                </div>
-                <div>
-                  <label class="block text-xs text-slate-400 mb-1.5" for="scopeSelect">Deliverable Scope</label>
-                  <select id="scopeSelect" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-volt">
-                    <option>Broadcast Overlay Package</option>
-                    <option>LED &amp; Stage Visuals</option>
-                    <option>Social Media &amp; Key Visuals</option>
-                    <option>Brand Identity &amp; Print</option>
-                  </select>
-                </div>
+                <input id="clientName" type="text" required placeholder="Name / Organization" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-volt" />
+                <select id="scopeSelect" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-volt">
+                  <option>Broadcast Overlay Package</option>
+                  <option>LED &amp; Stage Visuals</option>
+                  <option>Social Media &amp; Key Visuals</option>
+                  <option>Brand Identity &amp; Print</option>
+                </select>
               </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1.5" for="briefInput">Project Brief &amp; Timeline</label>
-                <textarea id="briefInput" rows="3" required placeholder="Share game title, broadcast resolution, sponsor slots, or campaign dates..." class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-volt"></textarea>
-              </div>
+              <textarea id="briefInput" rows="3" required placeholder="Game title, resolution, or campaign dates..." class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-volt"></textarea>
               <div class="flex flex-wrap items-center justify-between gap-3">
-                <button type="submit" class="px-6 py-3 rounded-xl text-sm font-semibold bg-volt text-slate-950 hover:bg-emerald-300 transition-all">
-                  Generate Mailto Brief
+                <button type="submit" class="px-6 py-3 rounded-xl text-sm font-semibold bg-volt text-white hover:bg-rose-500 transition-all shadow-voltGlow">
+                  Send via Mail
                 </button>
-                <div id="formFeedback" class="text-xs text-volt font-medium"></div>
+                <div id="formFeedback" class="text-xs text-cyber font-medium"></div>
               </div>
             </form>
           </div>
@@ -479,13 +425,10 @@
   </main>
 
   <footer class="py-8 border-t border-white/10 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span>© 2026 Indra Gunawan — Esports 2D Graphic &amp; Broadcast Design Portfolio</span>
-      <span>Replace placeholder case study cards with your final exported PNG/MP4 renders.</span>
-    </div>
+    © 2026 Indra Gunawan
   </footer>
 
-  <!-- Case Study Detail Modal -->
+  <!-- Case Study Modal -->
   <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="w-full max-w-2xl rounded-2xl bg-panel border border-white/15 overflow-hidden shadow-glow">
       <div class="px-6 py-4 bg-panelElev border-b border-white/10 flex items-center justify-between">
@@ -498,17 +441,24 @@
         </button>
       </div>
       <div class="p-6 space-y-4">
-        <img id="modalImage" src="" alt="" class="w-full h-56 object-cover rounded-xl border border-white/10" onerror="this.src='https://placehold.co/800x420/11131C/22F5C8?text=Broadcast+Preview'" />
+        <div class="relative overflow-hidden rounded-xl border border-white/10">
+          <img id="modalImage" src="" alt="" class="w-full aspect-video object-cover fx-glitch" onerror="this.src=DUMMY_BROADCAST_IMAGE" />
+          <div class="absolute bottom-3 right-3 flex items-center gap-2">
+            <button id="modalPrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-obsidian border border-white/15 text-xs font-semibold text-white">Prev</button>
+            <button id="modalNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-obsidian border border-white/15 text-xs font-semibold text-white">Next</button>
+          </div>
+        </div>
+        <div id="modalStatus" class="text-xs text-slate-400"></div>
         <div id="modalGallery" class="grid grid-cols-5 sm:grid-cols-8 gap-2"></div>
         <p id="modalSummary" class="text-sm text-slate-300 leading-relaxed"></p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="rounded-xl bg-obsidian border border-white/10 p-3.5">
             <div class="text-slate-500 mb-1">Deliverables</div>
-            <div id="modalDeliverables" class="text-white font-semibold"></div>
+            <div id="modalDeliverables" class="text-white font-medium"></div>
           </div>
           <div class="rounded-xl bg-obsidian border border-white/10 p-3.5">
-            <div class="text-slate-500 mb-1">Production Specs</div>
-            <div id="modalSpecs" class="text-volt font-semibold"></div>
+            <div class="text-slate-500 mb-1">Specs</div>
+            <div id="modalSpecs" class="text-white font-medium"></div>
           </div>
         </div>
       </div>
@@ -516,92 +466,82 @@
   </div>
 
   <script>
-    // 1. Local Profile Photo Preview (Hero Photo Slot)
-    const photoUploadInput = document.getElementById('photoUploadInput');
-    const profilePhoto = document.getElementById('profilePhoto');
-    if (photoUploadInput && profilePhoto) {
-      photoUploadInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result === 'string') {
-            profilePhoto.src = reader.result;
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+    const FALLBACK_BROADCAST_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+          <rect width="1280" height="720" fill="#0d111a"/>
+          <rect x="36" y="32" width="1208" height="656" rx="18" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <text x="640" y="368" text-anchor="middle" fill="rgba(255,255,255,0.32)" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4">16:9 SLOT</text>
+        </svg>
+      `);
+    const DUMMY_BROADCAST_IMAGE = 'A106-DRAFT AREK-SITEK INFO_3.jpg';
 
-    // 2. Portfolio Data (Grounded in Indra Gunawan's Resume, 12-15 dummy images per category)
     const CATEGORY_META = {
       broadcast: {
         id: 'mlbb-hud',
-        title: 'Broadcast HUD & Overlay Archive',
+        title: 'Broadcast HUD & Overlay',
         category: 'broadcast',
         categoryLabel: 'Broadcast HUD',
-        count: 12,
-        accent: '22F5C8',
-        bg: '11131C',
-        summary: 'Collection of 12 dummy broadcast overlay frames, scorebugs, draft panels, lower thirds, and match telemetry mockups for Tier-1 MLBB, PUBGM, and Free Fire streams.',
-        deliverables: 'HUD Overlays, Lower Thirds, Player Stats, Transitions',
-        specs: '1920×1080 • Layered PSD + Motion Specs'
+        count: 15,
+        summary: 'Overlays, scorebugs, draft panels, and lower thirds.',
+        deliverables: 'HUD Overlays, Lower Thirds, Player Stats',
+        specs: '16:9 • 1920×1080'
       },
       stage: {
         id: 'arena-led',
-        title: 'Main Stage LED & Booth Archive',
+        title: 'Main Stage LED & Booth',
         category: 'stage',
         categoryLabel: 'LED & Stage',
-        count: 12,
-        accent: 'FF4D6D',
-        bg: '11131C',
-        summary: 'Collection of 12 dummy stage LED backdrops, player booth wraps, ribbon displays, and arena lighting mockups built for zero-clipping venue setups.',
-        deliverables: 'Main Stage LED, Booth Skins, LED Ribbons',
-        specs: 'Custom Pixel Matrix • Zero-Clipping Grid'
+        count: 15,
+        summary: 'Stage backdrops, booth wraps, and arena ribbons.',
+        deliverables: 'Main Stage LED, Booth Skins, Ribbons',
+        specs: '16:9 Preview • Custom Matrix'
       },
       social: {
         id: 'matchday-kv',
-        title: 'Social Media & Key Visual Archive',
+        title: 'Social Media & Key Visuals',
         category: 'social',
         categoryLabel: 'Social & KV',
         count: 15,
-        accent: '22F5C8',
-        bg: '171A26',
-        summary: 'Collection of 15 dummy campaign key visuals, matchday posters, promotional flyers, YouTube thumbnails, and multi-ratio social banners.',
-        deliverables: 'Key Visual (KV), Social Posters, YT Thumbnails',
-        specs: 'RGB Digital • Multi-Ratio Crop System'
+        summary: 'Campaign key visuals, matchday posters, and thumbnails.',
+        deliverables: 'Key Visuals, Social Posters, Thumbnails',
+        specs: '16:9 • RGB Digital'
       },
       branding: {
         id: 'launch-campaign',
-        title: 'Brand Identity, Ads & Print Archive',
+        title: 'Brand Identity & Print',
         category: 'branding',
         categoryLabel: 'Branding & Print',
-        count: 12,
-        accent: '7C5CFF',
-        bg: '11131C',
-        summary: 'Collection of 12 dummy brand guidelines, launch key visuals, billboards, standees, and official tournament merchandise assets.',
-        deliverables: 'Brand Guidelines, Launch KV, Billboards, Merch',
-        specs: 'CMYK • Bleed • Margin • Scale Verified'
+        count: 15,
+        summary: 'Brand guidelines, launch KV, billboards, and merch.',
+        deliverables: 'Guidelines, Launch KV, Billboards, Merch',
+        specs: '16:9 Mockup • CMYK & Bleed'
       }
     };
 
-    function buildDummyCategoryImages(categoryKey, count, bg, accent) {
-      // Replace any URL in this array with your own exported PNG/JPG/WebP assets
-      return Array.from({ length: count }, (_, idx) => {
-        const n = String(idx + 1).padStart(2, '0');
-        const label = encodeURIComponent(`${categoryKey.toUpperCase()} DUMMY ${n}`);
-        return `https://placehold.co/960x560/${bg}/${accent}?text=${label}`;
-      });
+    function buildDummyCategoryImages(categoryKey, count) {
+      return Array.from({ length: count }, (_, idx) => ({
+        url: DUMMY_BROADCAST_IMAGE,
+        label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
+      }));
     }
 
     const portfolioItems = Object.values(CATEGORY_META).map((meta) => {
-      const images = buildDummyCategoryImages(meta.category, meta.count, meta.bg, meta.accent);
-      return {
-        ...meta,
-        images,
-        image: images[0]
-      };
+      const images = buildDummyCategoryImages(meta.category, meta.count);
+      return { ...meta, images, image: images[0].url };
     });
+
+    let activeModalItemId = null;
+    let activeModalImageIndex = 0;
+    const ACTIVE_FX_CLASS = 'fx-glitch';
+
+    function triggerFx(el) {
+      if (!el) return;
+      el.classList.remove(ACTIVE_FX_CLASS);
+      void el.offsetWidth;
+      el.classList.add(ACTIVE_FX_CLASS);
+    }
 
     const grid = document.getElementById('portfolioGrid');
 
@@ -611,49 +551,49 @@
         ? portfolioItems
         : portfolioItems.filter((item) => item.category === filter);
 
+      grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+
       grid.innerHTML = items.map((item) => `
         <article class="group rounded-2xl bg-panel border border-white/10 overflow-hidden hover:border-volt/50 transition-all flex flex-col">
-          <div class="relative aspect-[16/10] bg-obsidian overflow-hidden">
+          <button type="button" data-case="${item.id}" data-slot="0" class="open-case-btn relative aspect-video w-full bg-obsidian overflow-hidden text-left">
             <img
               src="${item.image}"
               alt="${item.title}"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              onerror="this.src='https://placehold.co/800x480/11131C/22F5C8?text=Esports+Visual'"
+              class="${ACTIVE_FX_CLASS} w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=FALLBACK_BROADCAST_SVG;}"
             />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur border border-white/15 text-[11px] font-semibold text-volt">
               ${item.categoryLabel}
             </span>
-            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur border border-white/15 text-[11px] font-semibold text-slate-200">
-              ${item.images.length} Shots
-            </span>
-          </div>
+          </button>
+
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div>
-              <h3 class="font-display text-lg font-bold text-white group-hover:text-volt transition-colors">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-volt transition-colors leading-tight">
                 ${item.title}
               </h3>
-              <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
-                ${item.summary}
-              </p>
-              <div class="mt-3 grid grid-cols-5 gap-1.5">
-                ${item.images.slice(0, 5).map((imgUrl, i) => `
-                  <img
-                    src="${imgUrl}"
-                    alt="${item.title} preview ${i + 1}"
-                    class="h-10 w-full object-cover rounded border border-white/10"
-                    onerror="this.src='https://placehold.co/160x90/11131C/22F5C8?text=${i + 1}'"
-                  />
+              <p class="text-sm text-slate-400 mt-1.5">${item.summary}</p>
+
+              <div class="mt-4 grid grid-cols-3 sm:grid-cols-5 gap-2">
+                ${item.images.map((imgObj, i) => `
+                  <button type="button" data-case="${item.id}" data-slot="${i}" title="${imgObj.label}" class="open-case-btn relative aspect-video w-full rounded-lg overflow-hidden border border-white/10 hover:border-ember transition-colors bg-obsidian">
+                    <img
+                      src="${imgObj.url}"
+                      alt="${imgObj.label}"
+                      class="w-full h-full object-cover"
+                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=FALLBACK_BROADCAST_SVG;}"
+                    />
+                    <span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-obsidian/85 text-[9px] font-mono text-slate-200">
+                      ${String(i + 1).padStart(2, '0')}
+                    </span>
+                  </button>
                 `).join('')}
               </div>
             </div>
-            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-slate-400">${item.images.length} dummy images ready</span>
-              <button
-                type="button"
-                data-case="${item.id}"
-                class="open-case-btn font-semibold text-volt hover:underline"
-              >
-                Browse Gallery →
+
+            <div class="pt-3 border-t border-white/10 flex justify-end text-xs">
+              <button type="button" data-case="${item.id}" data-slot="0" class="open-case-btn font-semibold text-volt hover:underline">
+                Open Gallery →
               </button>
             </div>
           </div>
@@ -661,54 +601,72 @@
       `).join('');
 
       document.querySelectorAll('.open-case-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openCaseModal(btn.dataset.case));
+        btn.addEventListener('click', () => openCaseModal(btn.dataset.case, Number(btn.dataset.slot || 0)));
       });
     }
 
     renderPortfolio('all');
 
-    // Filter Buttons
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        renderPortfolio(filter);
+        renderPortfolio(btn.dataset.filter);
         document.querySelectorAll('.filter-btn').forEach((b) => {
           b.className = 'filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-panel border border-white/10 text-slate-300 hover:bg-panelElev transition-all';
         });
-        btn.className = 'filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-volt text-slate-950 transition-all';
+        btn.className = 'filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-volt text-white transition-all';
       });
     });
 
-    // 3. Case Study Modal with Multi-Image Gallery Switcher
     const modal = document.getElementById('caseModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const modalGallery = document.getElementById('modalGallery');
+    const modalStatus = document.getElementById('modalStatus');
 
     function setModalActiveImage(item, index) {
-      const url = item.images[index] || item.image;
+      activeModalImageIndex = index;
+      const entry = item.images[index] || item.images[0];
       const modalImg = document.getElementById('modalImage');
-      modalImg.src = url;
-      modalImg.alt = `${item.title} — Shot ${index + 1}`;
+      modalImg.src = entry ? entry.url : DUMMY_BROADCAST_IMAGE;
+      modalImg.alt = entry ? entry.label : `Shot ${index + 1}`;
+      triggerFx(modalImg);
 
-      modalGallery.querySelectorAll('button').forEach((thumbBtn, i) => {
-        thumbBtn.className = i === index
-          ? 'rounded-lg overflow-hidden border-2 border-volt aspect-video'
-          : 'rounded-lg overflow-hidden border border-white/15 opacity-70 hover:opacity-100 aspect-video';
-      });
+      if (modalStatus) modalStatus.textContent = `${entry.label} (${index + 1} / ${item.images.length})`;
+
+      if (modalGallery) {
+        modalGallery.querySelectorAll('button').forEach((btn, idx) => {
+          const isActive = idx === index;
+          btn.classList.toggle('border-ember', isActive);
+          btn.classList.toggle('ring-2', isActive);
+          btn.classList.toggle('ring-ember/60', isActive);
+          btn.classList.toggle('border-white/15', !isActive);
+        });
+      }
     }
 
-    function openCaseModal(id) {
+    function stepModalImage(delta) {
+      const item = portfolioItems.find((p) => p.id === activeModalItemId);
+      if (!item) return;
+      const nextIdx = (activeModalImageIndex + delta + item.images.length) % item.images.length;
+      setModalActiveImage(item, nextIdx);
+    }
+
+    document.getElementById('modalPrevBtn').addEventListener('click', () => stepModalImage(-1));
+    document.getElementById('modalNextBtn').addEventListener('click', () => stepModalImage(1));
+
+    function openCaseModal(id, initialIndex = 0) {
       const item = portfolioItems.find((p) => p.id === id);
       if (!item) return;
+      activeModalItemId = item.id;
+
       document.getElementById('modalCategory').textContent = `${item.categoryLabel} • ${item.images.length} Images`;
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalSummary').textContent = item.summary;
       document.getElementById('modalDeliverables').textContent = item.deliverables;
       document.getElementById('modalSpecs').textContent = item.specs;
 
-      modalGallery.innerHTML = item.images.map((imgUrl, idx) => `
+      modalGallery.innerHTML = item.images.map((imgObj, idx) => `
         <button type="button" data-idx="${idx}" class="rounded-lg overflow-hidden border border-white/15 aspect-video">
-          <img src="${imgUrl}" alt="Shot ${idx + 1}" class="w-full h-full object-cover" />
+          <img src="${imgObj.url}" alt="${imgObj.label}" class="w-full h-full object-cover" />
         </button>
       `).join('');
 
@@ -716,12 +674,13 @@
         btn.addEventListener('click', () => setModalActiveImage(item, Number(btn.dataset.idx)));
       });
 
-      setModalActiveImage(item, 0);
+      setModalActiveImage(item, initialIndex);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeCaseModal() {
+      activeModalItemId = null;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
@@ -731,7 +690,6 @@
       if (e.target === modal) closeCaseModal();
     });
 
-    // 4. Inquiry Mailto Generator
     const inquiryForm = document.getElementById('inquiryForm');
     const formFeedback = document.getElementById('formFeedback');
     if (inquiryForm && formFeedback) {
@@ -743,7 +701,7 @@
         const subject = encodeURIComponent(`[Portfolio Inquiry] ${scope} — ${name}`);
         const body = encodeURIComponent(`Name/Org: ${name}\nScope: ${scope}\n\nBrief:\n${brief}`);
         window.location.href = `mailto:indragnwan1996@gmail.com?subject=${subject}&body=${body}`;
-        formFeedback.textContent = 'Mail draft prepared for indragnwan1996@gmail.com';
+        formFeedback.textContent = 'Mail draft prepared.';
       });
     }
   </script>
