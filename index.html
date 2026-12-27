@@ -496,6 +496,56 @@
     const DUMMY_BROADCAST_IMAGE = 'A106-DRAFT AREK-SITEK INFO_3.jpg';
     window.DUMMY_BROADCAST_IMAGE = DUMMY_BROADCAST_IMAGE;
 
+    /**
+     * Daftar foto per kategori di Selected Works.
+     * Boleh diisi string path/URL langsung atau objek { url, label }.
+     */
+    const SELECTED_WORKS_PHOTOS = {
+      broadcast: [],
+      stage: [],
+      social: [],
+      branding: []
+    };
+
+    /**
+     * Tambah 1 foto (satu per satu) ke kategori tertentu.
+     * Contoh: addSelectedWorkPhoto('broadcast', 'images/hud-01.jpg', 'Draft HUD')
+     */
+    function addSelectedWorkPhoto(categoryKey, url, label = '') {
+      if (!SELECTED_WORKS_PHOTOS[categoryKey] || !url) return;
+      const nextIndex = SELECTED_WORKS_PHOTOS[categoryKey].length + 1;
+      SELECTED_WORKS_PHOTOS[categoryKey].push({
+        url,
+        label: label || `${categoryKey.toUpperCase()} #${String(nextIndex).padStart(2, '0')}`
+      });
+    }
+
+    /**
+     * Tambah banyak foto sekaligus ke kategori tertentu.
+     * Contoh: addSelectedWorkPhotosBatch('stage', ['images/s1.jpg', 'images/s2.jpg'], 'STAGE')
+     */
+    function addSelectedWorkPhotosBatch(categoryKey, photos = [], prefix = '') {
+      if (!SELECTED_WORKS_PHOTOS[categoryKey] || !Array.isArray(photos)) return;
+      photos.forEach((entry, idx) => {
+        if (typeof entry === 'string') {
+          const label = prefix
+            ? `${prefix} #${String(idx + 1).padStart(2, '0')}`
+            : '';
+          addSelectedWorkPhoto(categoryKey, entry, label);
+        } else if (entry && entry.url) {
+          addSelectedWorkPhoto(categoryKey, entry.url, entry.label || '');
+        }
+      });
+    }
+
+    // Contoh pemakaian (hapus // untuk mengaktifkan):
+    // addSelectedWorkPhoto('broadcast', 'images/broadcast-01.jpg', 'Draft HUD');
+    // addSelectedWorkPhotosBatch('stage', [
+    //   'images/stage-01.jpg',
+    //   'images/stage-02.jpg',
+    //   'images/stage-03.jpg'
+    // ], 'STAGE LED');
+
     const CATEGORY_META = {
       broadcast: {
         id: 'mlbb-hud',
@@ -540,10 +590,20 @@
     };
 
     function buildDummyCategoryImages(categoryKey, count) {
-      return Array.from({ length: count }, (_, idx) => ({
-        url: DUMMY_BROADCAST_IMAGE,
-        label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
-      }));
+      const customList = SELECTED_WORKS_PHOTOS[categoryKey] || [];
+      return Array.from({ length: count }, (_, idx) => {
+        const customItem = customList[idx];
+        if (typeof customItem === 'string') {
+          return {
+            url: customItem,
+            label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
+          };
+        }
+        return {
+          url: customItem?.url || DUMMY_BROADCAST_IMAGE,
+          label: customItem?.label || `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
+        };
+      });
     }
 
     const portfolioItems = Object.values(CATEGORY_META).map((meta) => {
