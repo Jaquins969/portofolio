@@ -187,7 +187,7 @@
                 <div class="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/3] w-full max-h-[520px] rounded-xl bg-obsidian border border-white/10 overflow-hidden">
                   <img
                     id="profilePhoto"
-                    src="indraa.jpeg"
+                    src="assets/indra-profile.jpg"
                     alt="Indra Gunawan"
                     class="w-full h-full object-cover object-top"
                     onerror="this.src='https://placehold.co/960x720/11131C/22F5C8?text=Indra+Gunawan+Photo+Slot'"
@@ -454,13 +454,13 @@
           <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-wider text-volt"></span>
           <h3 id="modalTitle" class="font-display text-xl font-bold text-white"></h3>
         </div>
-        <button id="closeModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">
+        <button id="closeModalBtn" type="button" class="relative z-10 cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">
           Close
         </button>
       </div>
       <div class="p-6 space-y-4">
         <div class="relative overflow-hidden rounded-xl border border-white/10">
-          <img id="modalImage" src="" alt="" class="w-full aspect-video object-cover fx-glitch" onerror="this.src=DUMMY_BROADCAST_IMAGE" />
+          <img id="modalImage" src="" alt="" class="w-full aspect-video object-cover fx-glitch" onerror="this.onerror=null;this.src=(window.DUMMY_BROADCAST_IMAGE||FALLBACK_BROADCAST_SVG);" />
           <div class="absolute bottom-3 right-3 flex items-center gap-2">
             <button id="modalPrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-obsidian border border-white/15 text-xs font-semibold text-white">Prev</button>
             <button id="modalNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-obsidian border border-white/15 text-xs font-semibold text-white">Next</button>
@@ -494,6 +494,7 @@
         </svg>
       `);
     const DUMMY_BROADCAST_IMAGE = 'A106-DRAFT AREK-SITEK INFO_3.jpg';
+    window.DUMMY_BROADCAST_IMAGE = DUMMY_BROADCAST_IMAGE;
 
     const CATEGORY_META = {
       broadcast: {
@@ -539,83 +540,11 @@
     };
 
     function buildDummyCategoryImages(categoryKey, count) {
-  const daftarFoto = {
-    broadcast: [
-      'broadcast/broadcast-01.png',
-      'broadcast/broadcast-02.jpg',
-      'images/broadcast-03.jpg',
-      'images/broadcast-04.jpg',
-      'images/broadcast-05.jpg',
-      'images/broadcast-06.jpg',
-      'images/broadcast-07.jpg',
-      'images/broadcast-08.jpg',
-      'images/broadcast-09.jpg',
-      'images/broadcast-10.jpg',
-      'images/broadcast-11.jpg',
-      'images/broadcast-12.jpg',
-      'images/broadcast-13.jpg',
-      'images/broadcast-14.jpg',
-      'images/broadcast-15.jpg'
-    ],
-    stage: [
-      'images/stage-01.jpg',
-      'images/stage-02.jpg',
-      'images/stage-03.jpg',
-      'images/stage-04.jpg',
-      'images/stage-05.jpg',
-      'images/stage-06.jpg',
-      'images/stage-07.jpg',
-      'images/stage-08.jpg',
-      'images/stage-09.jpg',
-      'images/stage-10.jpg',
-      'images/stage-11.jpg',
-      'images/stage-12.jpg',
-      'images/stage-13.jpg',
-      'images/stage-14.jpg',
-      'images/stage-15.jpg'
-    ],
-    social: [
-      'images/social-01.jpg',
-      'images/social-02.jpg',
-      'images/social-03.jpg',
-      'images/social-04.jpg',
-      'images/social-05.jpg',
-      'images/social-06.jpg',
-      'images/social-07.jpg',
-      'images/social-08.jpg',
-      'images/social-09.jpg',
-      'images/social-10.jpg',
-      'images/social-11.jpg',
-      'images/social-12.jpg',
-      'images/social-13.jpg',
-      'images/social-14.jpg',
-      'images/social-15.jpg'
-    ],
-    branding: [
-      'images/branding-01.jpg',
-      'images/branding-02.jpg',
-      'images/branding-03.jpg',
-      'images/branding-04.jpg',
-      'images/branding-05.jpg',
-      'images/branding-06.jpg',
-      'images/branding-07.jpg',
-      'images/branding-08.jpg',
-      'images/branding-09.jpg',
-      'images/branding-10.jpg',
-      'images/branding-11.jpg',
-      'images/branding-12.jpg',
-      'images/branding-13.jpg',
-      'images/branding-14.jpg',
-      'images/branding-15.jpg'
-    ]
-  };
-
-  const list = daftarFoto[categoryKey] || [];
-  return Array.from({ length: count }, (_, idx) => ({
-    url: list[idx] || DUMMY_BROADCAST_IMAGE,
-    label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
-  }));
-}
+      return Array.from({ length: count }, (_, idx) => ({
+        url: DUMMY_BROADCAST_IMAGE,
+        label: `${categoryKey.toUpperCase()} #${String(idx + 1).padStart(2, '0')}`
+      }));
+    }
 
     const portfolioItems = Object.values(CATEGORY_META).map((meta) => {
       const images = buildDummyCategoryImages(meta.category, meta.count);
@@ -715,6 +644,8 @@
     const closeModalBtn = document.getElementById('closeModalBtn');
     const modalGallery = document.getElementById('modalGallery');
     const modalStatus = document.getElementById('modalStatus');
+    let modalClosing = false;
+    let modalCloseTimer = null;
 
     function setModalActiveImage(item, index) {
       activeModalImageIndex = index;
@@ -744,13 +675,18 @@
       setModalActiveImage(item, nextIdx);
     }
 
-    document.getElementById('modalPrevBtn').addEventListener('click', () => stepModalImage(-1));
-    document.getElementById('modalNextBtn').addEventListener('click', () => stepModalImage(1));
+    document.getElementById('modalPrevBtn')?.addEventListener('click', () => stepModalImage(-1));
+    document.getElementById('modalNextBtn')?.addEventListener('click', () => stepModalImage(1));
 
     function openCaseModal(id, initialIndex = 0) {
       const item = portfolioItems.find((p) => p.id === id);
       if (!item) return;
       activeModalItemId = item.id;
+      modalClosing = false;
+      if (modalCloseTimer) {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+      }
 
       document.getElementById('modalCategory').textContent = `${item.categoryLabel} • ${item.images.length} Images`;
       document.getElementById('modalTitle').textContent = item.title;
@@ -769,22 +705,82 @@
       });
 
       setModalActiveImage(item, initialIndex);
+      modal.style.opacity = '1';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       window.__portfolioMotion?.animateModalOpen?.();
     }
 
-    function closeCaseModal() {
-      activeModalItemId = null;
-      window.__portfolioMotion?.animateModalClose?.(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      });
+    function hideModalImmediate() {
+      modalClosing = false;
+      if (modalCloseTimer) {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+      }
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.style.opacity = '';
     }
 
-    closeModalBtn.addEventListener('click', closeCaseModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeCaseModal();
+    function closeCaseModal() {
+      activeModalItemId = null;
+      if (!modal || modal.classList.contains('hidden')) {
+        hideModalImmediate();
+        return;
+      }
+      if (modalClosing) {
+        hideModalImmediate();
+        return;
+      }
+      modalClosing = true;
+
+      const motionApi = window.__portfolioMotion;
+      if (!motionApi?.animateModalClose) {
+        hideModalImmediate();
+        return;
+      }
+
+      modalCloseTimer = setTimeout(hideModalImmediate, 260);
+      try {
+        const maybePromise = motionApi.animateModalClose(hideModalImmediate);
+        if (maybePromise && typeof maybePromise.then === 'function') {
+          maybePromise.then(hideModalImmediate, hideModalImmediate);
+        }
+      } catch {
+        hideModalImmediate();
+      }
+    }
+
+    function handleModalDismiss(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      closeCaseModal();
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', handleModalDismiss);
+      closeModalBtn.addEventListener('pointerup', handleModalDismiss);
+    }
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeCaseModal();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target.closest('#closeModalBtn') : null;
+      if (target) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCaseModal();
+      }
     });
 
     const inquiryForm = document.getElementById('inquiryForm');
@@ -949,7 +945,7 @@
       animateModalClose: (done) => {
         if (!modal || !modalPanel || prefersReduced) {
           done?.();
-          return;
+          return Promise.resolve();
         }
         animate(modal, { opacity: [1, 0] }, { duration: 0.18, ease: editorialEase });
         const controls = animate(
@@ -957,7 +953,9 @@
           { opacity: [1, 0], scale: [1, 0.985], y: [0, 6] },
           { duration: 0.18, ease: editorialEase }
         );
-        controls.finished.then(() => done?.());
+        const finished = controls?.finished ?? Promise.resolve();
+        finished.then(() => done?.(), () => done?.());
+        return finished;
       },
       prefersReducedMotion: prefersReduced
     };
